@@ -1,3 +1,4 @@
+from schema import TodosResponse
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -17,12 +18,14 @@ router = APIRouter(
 )
 
 
-@router.get("/")
+@router.get("/",
+    response_model=list[TodosResponse])
 def get_todos(db: Session = Depends(get_db)):
     return get_all_todos(db)
 
 
-@router.post("/")
+@router.post("/",
+    response_model=TodosResponse)
 def add_todo(
     todo: TodosCreate,
     db: Session = Depends(get_db)
@@ -30,7 +33,8 @@ def add_todo(
     return create_todo(db, todo)
 
 
-@router.get("/{todo_id}")
+@router.get("/{todo_id}",
+    response_model=TodosResponse)
 def get_todo(
     todo_id: int,
     db: Session = Depends(get_db)
@@ -43,7 +47,8 @@ def get_todo(
     return todo
 
 
-@router.put("/{todo_id}")
+@router.put("/{todo_id}",
+    response_model=TodosResponse)
 def update(
     todo_id: int,
     todo: TodosUpdate,
@@ -57,7 +62,8 @@ def update(
     return updated_todo
 
 
-@router.delete("/{todo_id}")
+@router.delete("/{todo_id}",
+    response_model=TodosResponse)
 def delete(
     todo_id: int,
     db: Session = Depends(get_db)
